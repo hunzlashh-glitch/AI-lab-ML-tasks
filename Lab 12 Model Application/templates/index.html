@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <b>AI LAB &nbsp; / &nbsp; 12</b>
+    <h1>Student Performance Prediction</h1>
+    <p>Complete all 32 fields to estimate the final grade (G3) using a random forest regressor.</p>
+    {% if grade is not none %}
+      <output>Predicted final grade <strong>{{ grade }} / 20</strong></output>
+    {% elif errors %}
+      <p class="error" role="alert">Check the highlighted fields below before predicting.</p>
+    {% endif %}
+  </header>
+  <form method="post" action="/" novalidate>
+    {% for title, fields in groups.items() %}
+    <section>
+      <h2><span>0{{ loop.index }}</span> {{ title }}</h2>
+      {% if loop.index == 2 %}
+      <p>Study hours per week (1–4) &nbsp; under 2, 2–5, over 5–10, over 10.<br>
+      Travel minutes (1–4) &nbsp; under 15, 15–30, over 30–60, over 60.</p>
+      {% elif loop.index == 3 %}
+      <p>Education (0–4) &nbsp; none, primary, grades 5–9, secondary, higher.</p>
+      {% elif loop.index == 4 %}
+      <p>Rate each item from 1 (very low or poor) to 5 (very high or excellent).</p>
+      {% endif %}
+      <div class="grid">
+        {% for key, label in fields.items() %}
+        <label {% if key in errors %}class="error"{% endif %}>{{ label }}
+          {% if key in choices %}
+          <select name="{{ key }}" required>
+            <option value="">Select</option>
+            {% for item in choices[key] %}
+            <option value="{{ item }}" {% if form.get(key) == item %}selected{% endif %}>{{ names.get(item, item.replace('_', ' ').capitalize()) }}</option>
+            {% endfor %}
+          </select>
+          {% else %}
+          {% set low, high = limits[key] %}
+          <input type="number" name="{{ key }}" min="{{ low }}" max="{{ high }}"
+                 placeholder="{{ low }}–{{ high }}" value="{{ form.get(key, '') }}" required>
+          {% endif %}
+          {% if key in errors %}<small>{{ errors[key] }}</small>{% endif %}
+        </label>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <footer><a href="/">Clear form</a><button type="submit">Predict</button></footer>
+  </form>
+</main>
+</body>
+</html>

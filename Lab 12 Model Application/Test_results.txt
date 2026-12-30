@@ -1,0 +1,21 @@
+Lab 12 | Flask test client results
+All 395 encoded rows matched the 58 processed inputs in model order.
+
+(1) Valid example (CSV data row 1, excluding header)
+school=GP, sex=F, age=18, address=U, famsize=GT3, Pstatus=A, guardian=mother, reason=course
+G1=5, G2=6, failures=0, absences=6, studytime=2, traveltime=2, higher=yes, paid=no
+Medu=4, Fedu=4, Mjob=at_home, Fjob=teacher, schoolsup=yes, famsup=no, internet=no, nursery=yes
+famrel=4, freetime=3, goout=4, health=3, Dalc=1, Walc=1, activities=no, romantic=no
+Expected from direct model prediction and observed on page: 6.20 / 20. PASS
+
+(2)Valid example (CSV data row 48, excluding header)
+school=GP, sex=M, age=16, address=U, famsize=GT3, Pstatus=T, guardian=mother, reason=reputation
+G1=19, G2=19, failures=0, absences=4, studytime=4, traveltime=1, higher=yes, paid=no
+Medu=4, Fedu=3, Mjob=health, Fjob=services, schoolsup=no, famsup=no, internet=yes, nursery=yes
+famrel=4, freetime=2, goout=2, health=2, Dalc=1, Walc=1, activities=yes, romantic=no
+Expected from direct model prediction and observed on page: 19.38 / 20. PASS
+
+(3)Invalid example: use the second example with G2=21.
+Expected and observed: no prediction. Second period grade shows
+"Enter a whole number from 0 to 20." PASS
+Also rejected an empty form, age=15.5, age=abc, school=XX and G1=-1.
