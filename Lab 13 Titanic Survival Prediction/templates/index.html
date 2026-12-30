@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Survival Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <small>RMS TITANIC &nbsp; / &nbsp; APRIL 1912</small>
+      <h1>Titanic Survival Prediction</h1>
+      <p>Decision Tree &nbsp; · &nbsp; 81.56% test accuracy</p>
+    </div>
+    <!-- Decorative ocean liner -->
+    <svg viewBox="0 0 300 130" aria-hidden="true">
+      <circle cx="210" cy="61" r="51" fill="#efbb79"/>
+      <path stroke="#aecacc" fill="none" d="M42 90V30L145 70 256 23V90M42 30L12 85M256 23L289 80"/>
+      <path stroke="#dc895a" stroke-width="14" d="M83 69l-6-31m46 31-6-31m46 31-6-31m46 31-6-31"/>
+      <path stroke="#091f30" stroke-width="14" d="M77 38l-2-9m42 9-2-9m42 9-2-9m42 9-2-9"/>
+      <path fill="#f6ebd6" d="M37 87V73H60V62H228V71H252V87Z"/>
+      <path stroke="#19394b" stroke-width="5" stroke-dasharray="4 4" d="M68 68H220M44 79H246"/>
+      <path fill="#071e2e" d="M6 81Q164 94 296 76L271 109H32Z"/>
+      <path stroke="#ffda99" stroke-width="3" stroke-dasharray="3 8" d="M38 94H266"/>
+      <path stroke="#80c8c1" stroke-width="2" d="M8 109H292M61 116H180M198 116H249M124 123H211"/>
+    </svg>
+  </header>
+  <section>
+    <h2>Passenger details</h2>
+    <p>Enter a hypothetical passenger’s details. All fields are required.</p>
+    {% if result %}<div class="result" role="status">{{ result }}</div>{% endif %}
+    {% if errors %}<p class="error" role="alert">Please correct the highlighted fields.</p>{% endif %}
+    <form method="post">
+      {% for field, label in labels.items() %}
+        {% set value = request.form.get(field, '') %}
+        <label>
+          {{ label }}
+          {% if field in choices %}
+            <select name="{{ field }}" required>
+              <option value="">Select…</option>
+              {% for key, text in choices[field].items() %}
+                <option value="{{ key }}" {% if value == key %}selected{% endif %}>{{ text }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            {% set low, high = limits[field] %}
+            <input type="number" name="{{ field }}" value="{{ value }}" required
+                   min="{{ low }}" max="{{ high }}" placeholder="{{ low }} – {{ high }}"
+                   step="{{ 'any' if field in ['Age', 'Fare'] else '1' }}">
+          {% endif %}
+          {% if field in errors %}<span class="error">{{ errors[field] }}</span>{% endif %}
+        </label>
+      {% endfor %}
+      <button type="submit">Predict &nbsp; →</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+Create a beginner-friendly, single-page Python Flask application for Titanic Survival Prediction.
+
+**Existing Project Information**
+
+- Dataset: Kaggle Titanic, Dataset/train.csv
+- Target: Survived (0 = Did not survive, 1 = Survived)
+- Saved model: Model/best_titanic_pipeline.joblib
+- Selected classifier: Decision Tree
+- Test accuracy: 81.56%
+- The saved file contains the complete preprocessing and classification pipeline.
+
+**Application Requirements**
+
+1. Load the existing saved pipeline using joblib. Do not retrain the model.
+2. Create a responsive single-page interface using HTML and CSS.
+3. Provide input fields for all seven features: Pclass, Sex, Age, SibSp, Parch, Fare and Embarked.
+4. Use dropdown menus for passenger class (1, 2, 3), sex (male, female), and embarkation port (C, Q, S).
+5. Use number inputs for age, siblings/spouses, parents/children and fare. Allow fractional age and fare values.
+6. Validate every input on the server side and display helpful errors for missing, invalid or out-of-range values.
+7. Convert the submitted inputs into a pandas DataFrame with the same column names and feature order used during training.
+8. Call the saved pipeline's predict() method directly. Do not manually encode, scale or impute values because the saved pipeline already handles preprocessing.
+9. Display either "Predicted to Survive" or "Predicted Not to Survive" clearly after clicking Predict.
+10. Test two valid hypothetical passengers and one invalid or missing input. Record the actual results in Test_results.txt, and confirm that application predictions match direct predictions from the loaded pipeline.
+11. Create requirements.txt with compatible library versions, including the same scikit-learn version used to train the pipeline.
+12. Provide local running instructions and a short explanation of the application workflow.
+
+**Required Files**
+
+- app.py
+- templates/index.html
+- static/style.css
+- requirements.txt
+- Test_results.txt
+
+Preserve my existing notebook, dataset, model comparison CSV and saved pipeline. Use simple, well-commented code suitable for a university student. Do not use external APIs, credentials or private passenger information.

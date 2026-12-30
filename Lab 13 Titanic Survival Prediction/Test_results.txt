@@ -1,0 +1,13 @@
+Flask test client POST / vs independent joblib load (scikit-learn 1.10.0)
+Pclass, Sex, Age, SibSp, Parch, Fare, Embarked
+
+[1, 'female', 28.5, 1, 0, 85.75, 'C']
+Flask: Predicted to Survive
+Direct: 1 - MATCH
+
+[3, 'male', 32, 0, 0, 7, 'S']
+Flask: Predicted Not to Survive
+Direct: 0 - MATCH
+
+Second passenger with Age omitted: Age (years) is required.
+All seven missing-field tests and seven invalid-value tests passed. No prediction called.
